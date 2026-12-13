@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<title>الملفات</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:14px 12px 34px;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f8;color:#15202b;line-height:1.6}
+h1{font-size:22px;margin:0 0 2px}
+.upd{color:#8a949e;font-size:12px;margin:2px 0 16px}
+.card{background:#fff;border:1px solid #e2e6ea;border-radius:12px;padding:12px 12px 10px;margin:0 0 10px}
+.card .name{font-size:16px;font-weight:600;margin:0 0 2px;word-break:break-word}
+.card .meta{color:#7b8794;font-size:12px;margin:0 0 10px}
+.card .btn{display:inline-block;background:#0f766e;color:#fff;text-decoration:none;font-size:15px;font-weight:600;padding:10px 18px;border-radius:9px}
+.card .open{display:inline-block;margin-inline-start:10px;color:#0f766e;text-decoration:none;font-size:14px;padding:10px 6px}
+.empty{color:#55616d;background:#fff;border:1px dashed #cfd5db;border-radius:10px;padding:18px;text-align:center}
+</style>
+</head>
+<body>
+<h1>الملفات</h1>
+<p class="upd" id="u"></p>
+<div id="c"></div>
+<script>
+(function(){
+  var box=document.getElementById('c');
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function render(j){
+    document.getElementById('u').textContent=j.updated?'آخر تحديث: '+j.updated:'';
+    if(!j.items||!j.items.length){box.innerHTML='<p class="empty">مفيش ملفات لسه.</p>';return}
+    box.innerHTML=j.items.map(function(it){
+      return '<div class="card"><p class="name">'+esc(it.name)+'</p>'
+        +'<p class="meta">'+esc(it.size||'')+(it.added?' · '+esc(it.added):'')+'</p>'
+        +'<a class="btn" href="'+esc(it.path)+'" download="'+esc(it.name)+'">تحميل</a>'
+        +'<a class="open" href="'+esc(it.path)+'" target="_blank" rel="noopener">فتح</a></div>'
+    }).join('');
+  }
+  fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(render)
+    .catch(function(){box.innerHTML='<p class="empty">تعذّر تحميل قائمة الملفات. جرّب تحديث الصفحة.</p>'});
+})();
+</script>
+</body>
+</html>

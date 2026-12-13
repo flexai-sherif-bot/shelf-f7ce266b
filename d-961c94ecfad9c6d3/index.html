@@ -31,8 +31,9 @@ h1{font-size:22px;margin:0 0 2px}
     document.getElementById('u').textContent=j.updated?'آخر تحديث: '+j.updated:'';
     if(!j.items||!j.items.length){box.innerHTML='<p class="empty">مفيش ملفات لسه.</p>';return}
     box.innerHTML=j.items.map(function(it){
-      return '<div class="card"><p class="name">'+esc(it.name)+'</p>'
-        +'<p class="meta">'+esc(it.size||'')+(it.added?' · '+esc(it.added):'')+'</p>'
+      var nm=String(it.name), dot=nm.lastIndexOf('.'), ext=dot>0?nm.slice(dot+1).toUpperCase():'', base=dot>0?nm.slice(0,dot):nm;
+      return '<div class="card"><p class="name">'+esc(base)+'</p>'
+        +'<p class="meta">'+esc([ext,it.size,it.added].filter(Boolean).join(' · '))+'</p>'
         +'<a class="btn" href="'+esc(it.path)+'" download="'+esc(it.name)+'">تحميل</a>'
         +'<a class="open" href="'+esc(it.path)+'" target="_blank" rel="noopener">فتح</a></div>'
     }).join('');
